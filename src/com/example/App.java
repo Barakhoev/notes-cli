@@ -7,6 +7,7 @@ public class App {
     public static void main(String[] args) {
         String cmd = null;
         String text = null;
+        Integer id = null;
 
         for (String arg : args) {
             if (arg.startsWith("--cmd=")) {
@@ -14,6 +15,13 @@ public class App {
             } else if (arg.startsWith("--text=")) {
                 text = arg.substring("--text=".length())
                         .replaceAll("^\"|\"$", "");
+            } else if (arg.startsWith("--id=")) {
+                try {
+                    id = Integer.parseInt(arg.substring("--id=".length()));
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid id");
+                    return;
+                }
             }
         }
 
@@ -42,6 +50,21 @@ public class App {
                         System.out.println(n);
                     }
                 }
+                break;
+
+            case "rm":
+                if (id == null) {
+                    System.out.println("No id");
+                    return;
+                }
+                boolean removed = store.removeById(id);
+                if (!removed) {
+                    System.out.println("Not found");
+                }
+                break;
+
+            case "count":
+                System.out.println(store.count());
                 break;
 
             default:
