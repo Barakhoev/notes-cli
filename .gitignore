@@ -1,0 +1,15 @@
+# Java
+*.class
+*.jar
+
+# IDE
+.idea
+.vscode
+*.iml
+out
+
+# OS
+.DS_Store
+
+# App data
+data/
